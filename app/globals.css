@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Golos+Text:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --near-black: #121212;
+  --gray: #6b6b6b;
+  --light-gray: #f5f5f5;
+  --border: #e5e5e5;
+  --gradient-from: #533960;
+  --gradient-to: #d84970;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+  color: #121212;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #888; }
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+
+/* Hide scrollbar (used on subcategory tab strip) */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Line clamp */
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Range input */
+input[type='range'] { -webkit-appearance: none; width: 100%; height: 3px; background: #333; border-radius: 2px; outline: none; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; }
+
+/* ── Navbar ceiling-lamp spotlight hover effect ─────────────────────────────
+   The light source sits at the TOP edge of the navbar pill and casts a
+   cone downward — matching the reference image exactly.
+   ::before  = wide downward cone (the beam)
+   ::after   = tight bright hot-spot at the very top (the "bulb")          */
+.nav-link-spotlight {
+  position: relative;
+  z-index: 0;
+}
+
+/* Circular downward cone — compact strong light from top centre */
+.nav-link-spotlight::before {
+  content: '';
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 90px;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 1)    0%,
+    rgba(255, 255, 255, 0.8)  10%,
+    rgba(255, 255, 255, 0.45) 30%,
+    rgba(255, 255, 255, 0.15) 55%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Tight white hot-spot at the very top — the lamp bulb */
+.nav-link-spotlight::after {
+  content: '';
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 1)   0%,
+    rgba(255, 255, 255, 0.8) 40%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nav-link-spotlight:hover::before,
+.nav-link-spotlight:hover::after {
+  opacity: 1;
+}
